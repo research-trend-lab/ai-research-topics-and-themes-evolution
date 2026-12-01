@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-themes"
+version = "0.1.0"
+description = "Analyzing the evolution of research themes with topic modeling and LLMs"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "pandas",
+    "numpy",
+    "scipy",
+    "scikit-learn",
+    "matplotlib",
+    "plotly",
+    "networkx",
+    "pyyaml",
+    "python-dotenv",
+    "tqdm",
+    "openai",
+    "arxiv",
+    "bertopic",
+    "umap-learn",
+    "hdbscan",
+    "sentence-transformers",
+    "transformers",
+    "torch",
+]
+
+[project.optional-dependencies]
+# In-process vLLM backend (Linux with an NVIDIA GPU only).
+vllm = ["vllm"]
+
+[project.scripts]
+themes = "research_themes.cli:main"
+
+[project.urls]
+Repository = "https://github.com/research-trend-lab/ai-research-topics-and-themes-evolution"
+
+[tool.setuptools.packages.find]
+include = ["research_themes*"]
+
+[tool.setuptools.package-data]
+research_themes = ["default_config.yaml"]
