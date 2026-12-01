@@ -1,0 +1,23 @@
+{
+  "0": "Other / General",
+  "1": "Computer Vision",
+  "2": "Natural Language Processing",
+  "3": "Large Language Models",
+  "4": "Speech & Audio",
+  "5": "Reinforcement Learning",
+  "6": "Robotics & Autonomous Systems",
+  "7": "Graph Learning & Knowledge Graphs",
+  "8": "Generative AI",
+  "9": "Representation Learning",
+  "10": "Optimization & Search",
+  "11": "Trustworthy AI",
+  "12": "Explainable AI",
+  "13": "Fairness & Ethics",
+  "14": "Privacy & Security",
+  "15": "Multimodal AI",
+  "16": "Health AI",
+  "17": "Forecasting & Time Series",
+  "18": "Causal Inference",
+  "19": "Human-AI Interaction",
+  "20": "Scientific AI"
+}

@@ -1,0 +1,22 @@
+{
+  "1": "Image and video understanding, detection, segmentation, and recognition methods.",
+  "2": "Text understanding, generation, translation, and language modeling methods.",
+  "3": "Large-scale pretrained language models, prompting, alignment, and adaptation.",
+  "4": "Speech recognition, synthesis, speaker analysis, and audio processing.",
+  "5": "Sequential decision-making, policy learning, value estimation, and exploration.",
+  "6": "Robot perception, planning, control, and self-directed system operation.",
+  "7": "Graph neural methods, relational learning, and structured knowledge representations.",
+  "8": "Models that create new images, text, audio, code, or data.",
+  "9": "Learning useful latent embeddings, features, and transferable representations.",
+  "10": "Algorithmic optimization, combinatorial search, and efficient solution methods.",
+  "11": "Reliability, robustness, safety, accountability, and deployment assurance.",
+  "12": "Methods for interpreting model predictions, reasoning, and internal behavior.",
+  "13": "Bias mitigation, equitable outcomes, and ethical implications of AI.",
+  "14": "Data protection, secure learning, adversarial resistance, and confidentiality.",
+  "15": "Methods combining text, images, audio, video, and other modalities.",
+  "16": "Clinical prediction, medical imaging, patient monitoring, and healthcare analytics.",
+  "17": "Temporal prediction, sequence modeling, anomaly detection, and trend analysis.",
+  "18": "Estimating interventions, causal effects, counterfactuals, and structural relationships.",
+  "19": "User-centered design, collaboration, feedback, and interaction with intelligent systems.",
+  "20": "AI for scientific discovery, simulation, experimentation, and domain research."
+}

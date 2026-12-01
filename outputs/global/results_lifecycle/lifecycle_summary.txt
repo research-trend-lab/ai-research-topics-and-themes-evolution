@@ -1,0 +1,35 @@
+THEME LIFECYCLE + FORECAST SUMMARY
+================================================================
+
+Backtest: train 2015-2022, holdout 2023-2025
+
+Lifecycle phases:
+  REVIVAL      Reinforcement Learning, Trustworthy AI
+  EMERGING     Large Language Models, Multimodal AI, Scientific AI
+  SATURATING   Other / General, Computer Vision, Robotics & Autonomous Systems, Graph Learning & Knowledge Graphs, Representation Learning, Optimization & Search, Forecasting & Time Series, Causal Inference
+  STEADY       Natural Language Processing, Speech & Audio, Generative AI, Explainable AI, Fairness & Ethics, Privacy & Security, Health AI, Human-AI Interaction
+
+Per-theme best model, backtest error, and projections:
+  Scientific AI                            bass           MAPE    2.2%   2026: 5146 [5035-5257] / 2027: 8400 [8218-8581]
+  Computer Vision                          log-quadratic  MAPE    3.3%   2026: 12544 [12128-12959] / 2027: 16237 [15699-16775]
+  Speech & Audio                           log-quadratic  MAPE    5.3%   2026: 2606 [2469-2743] / 2027: 3997 [3787-4207]
+  Human-AI Interaction                     exponential    MAPE    5.4%   2026: 4991 [4723-5259] / 2027: 7437 [7037-7836]
+  Optimization & Search                    exponential    MAPE    6.3%   2026: 11568 [10838-12297] / 2027: 15488 [14511-16465]
+  Health AI                                log-quadratic  MAPE    7.5%   2026: 6862 [6344-7380] / 2027: 10389 [9605-11174]
+  Natural Language Processing              exponential    MAPE    9.0%   2026: 14040 [12775-15305] / 2027: 20880 [18998-22761]
+  Other / General                          exponential    MAPE   11.0%   2026: 1859 [1655-2063] / 2027: 2196 [1955-2436]
+  Causal Inference                         exponential    MAPE   11.7%   2026: 1017 [899-1136] / 2027: 1384 [1222-1545]
+  Forecasting & Time Series                exponential    MAPE   13.1%   2026: 5143 [4470-5816] / 2027: 7589 [6596-8582]
+  Representation Learning                  logistic       MAPE   13.7%   2026: 6970 [6017-7923] / 2027: 6253 [5398-7108]
+  Graph Learning & Knowledge Graphs        logistic       MAPE   14.3%   2026: 3077 [2637-3517] / 2027: 2803 [2402-3204]
+  Privacy & Security                       log-quadratic  MAPE   15.4%   2026: 5709 [4829-6589] / 2027: 7783 [6584-8983]
+  Generative AI                            exponential    MAPE   23.2%   2026: 14986 [11508-18463] / 2027: 24844 [19078-30609]
+  Multimodal AI                            logistic       MAPE   34.4%   2026: 13648 [8959-18338] / 2027: 24873 [16327-33420]
+  Large Language Models                    exponential    MAPE   35.4%   2026: 58362 [37714-79009] / 2027: 148919 [96233-201604]
+  Fairness & Ethics                        log-quadratic  MAPE   36.6%   2026: 1971 [1249-2693] / 2027: 2139 [1356-2923]
+  Robotics & Autonomous Systems            log-quadratic  MAPE   49.1%   2026: 3449 [1756-5141] / 2027: 3470 [1767-5174]
+  Trustworthy AI                           log-quadratic  MAPE   50.5%   2026: 11318 [5603-17033] / 2027: 14325 [7092-21558]
+  Reinforcement Learning                   log-quadratic  MAPE   53.2%   2026: 4035 [1887-6184] / 2027: 3822 [1787-5856]
+  Explainable AI                           log-quadratic  MAPE   54.9%   2026: 3268 [1474-5062] / 2027: 3313 [1494-5131]
+
+NOTE: themes with large backtest MAPE (e.g. regime-break themes like LLMs, where 2015-2022 data cannot anticipate the 2023 explosion) should be reported as such -- the honest failure is itself a finding about structural breaks.

@@ -1,0 +1,22 @@
+theme,phase,growth_last,growth_trough_mid,excess_growth_last,share_change_3yr,early_mean_share,mature
+Other / General,saturating,0.2209,-0.0235,-0.2131,-0.016,0.1131,True
+Computer Vision,saturating,0.2697,0.2165,-0.1642,-0.0289,0.0632,True
+Natural Language Processing,steady,0.1867,0.1455,-0.2473,-0.0106,0.0793,True
+Large Language Models,emerging,0.669,0.7043,0.235,0.1341,0.0018,False
+Speech & Audio,steady,0.3744,0.2912,-0.0596,-0.0021,0.0122,False
+Reinforcement Learning,revival,0.6754,0.1169,0.2414,-0.023,0.0857,True
+Robotics & Autonomous Systems,saturating,0.3436,0.165,-0.0904,-0.018,0.0547,True
+Graph Learning & Knowledge Graphs,saturating,0.1363,0.2062,-0.2977,-0.0268,0.0765,True
+Generative AI,steady,0.3562,0.2752,-0.0778,0.0288,0.0323,True
+Representation Learning,saturating,0.2213,0.2348,-0.2126,-0.0508,0.0894,True
+Optimization & Search,saturating,0.4245,0.1135,-0.0095,-0.028,0.1952,True
+Trustworthy AI,revival,0.6646,0.2127,0.2307,0.0172,0.0263,True
+Explainable AI,steady,0.5856,0.1854,0.1516,-0.0038,0.0172,False
+Fairness & Ethics,steady,0.2583,0.1854,-0.1757,-0.0022,0.0065,False
+Privacy & Security,steady,0.4288,0.1929,-0.0052,0.0019,0.0124,False
+Multimodal AI,emerging,0.6457,0.6543,0.2117,0.0298,0.02,False
+Health AI,steady,0.4314,0.2565,-0.0026,0.0011,0.0211,False
+Forecasting & Time Series,saturating,0.2602,0.1344,-0.1737,-0.0083,0.0334,True
+Causal Inference,saturating,0.3314,0.1242,-0.1026,-0.0052,0.0159,True
+Human-AI Interaction,steady,0.5218,0.0775,0.0878,0.0058,0.0276,False
+Scientific AI,emerging,0.6295,0.3785,0.1955,0.0051,0.0162,False
