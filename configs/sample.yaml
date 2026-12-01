@@ -1,0 +1,55 @@
+source:
+  name: arxiv_cs.AI_sample
+  raw_csv: data/raw/sample.csv
+  clean_csv: data/processed/sample_clean.csv
+  text_col: Abstract
+  title_col: Title
+  date_col: Published Date
+  start_year: 2015
+  end_year: 2025
+collection:
+  categories:
+  - cs.AI
+paths:
+  output_dir: outputs/sample
+  figures_dir: outputs/sample_figures
+modeling:
+  embedding_model: BAAI/bge-large-en-v1.5
+  device: auto
+  clean_text_col: clean_text
+  vectorizer:
+    ngram_max: 2
+    min_df: 3
+  umap:
+    n_neighbors: 15
+    n_components: 5
+    min_dist: 0.0
+  hdbscan:
+    min_cluster_size: 15
+    min_samples: 10
+llm:
+  backend: openai
+  base_url: null
+  api_key_env: OPENAI_API_KEY
+  workers: 8
+  refinement:
+    model: gpt-5.6-luna
+  discovery:
+    batch_model: gpt-5.6-luna
+    merge_model: gpt-5.6-luna
+    desc_model: gpt-5.6-luna
+    num_categories: 8
+  classification:
+    backend: openai
+    model: gpt-5.6-luna
+    reasoning_effort: medium
+    max_tokens: 4096
+    chunk_size: 3000
+    max_abstract_chars: 4000
+  keywords:
+    backend: openai
+    model: gpt-5.6-luna
+    chunk_size: 1000
+    max_abstract_chars: 6000
+    max_tokens: 2000
+    reasoning_effort: low

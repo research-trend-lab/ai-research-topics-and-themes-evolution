@@ -1,0 +1,93 @@
+# Pipeline settings for the arXiv cs.AI corpus.
+# Copy this file and edit it to point the same pipeline at a different data source.
+
+source:
+  name: arxiv_cs.AI
+  raw_csv: data/raw/cs.AI.csv
+  clean_csv: data/processed/cs.AI_clean.csv
+  # Column names in the corpus CSV. Any collector that emits these columns
+  # (date + text, title optional) can feed the whole pipeline.
+  text_col: Abstract
+  title_col: Title
+  date_col: Published Date
+  start_year: 2015
+  end_year: 2025
+
+# arXiv-specific collection settings (other sources ship their own collector
+# that writes raw_csv with the columns above).
+collection:
+  categories: [cs.AI]
+
+paths:
+  output_dir: outputs/global
+  figures_dir: outputs/figures
+
+# Local topic modeling (make global). Runs on any OS: device auto = CUDA on
+# an NVIDIA machine, MPS on Apple Silicon, CPU otherwise. The Colab notebook
+# keeps its own CUDA setup and stays the free-GPU alternative.
+modeling:
+  embedding_model: BAAI/bge-large-en-v1.5
+  device: auto              # auto | cuda | mps | cpu
+  clean_text_col: clean_text
+  vectorizer:
+    ngram_max: 2            # unigrams + bigrams
+    min_df: 3
+  umap:
+    n_neighbors: 15
+    n_components: 5
+    min_dist: 0.0
+  hdbscan:
+    min_cluster_size: 25
+    min_samples: 10
+
+llm:
+  # backend: openai = any OpenAI-compatible API (OpenAI itself, Ollama at
+  #          http://localhost:11434/v1 running llama/qwen locally, or a vLLM
+  #          server on a GPU box). openai_batch = OpenAI's Batch API (half
+  #          price, results within 24h, resumable). vllm = in-process vLLM
+  #          (Linux GPU only). The Colab notebooks remain the free-GPU
+  #          manual alternative. Any stage can override this with its own
+  #          backend: line.
+  backend: openai
+  # base_url applies to every stage that uses the "openai" backend. Leave it
+  # null for OpenAI itself, or point it at a server hosting an open-weight
+  # model (Ollama or vLLM) and set that model's name in the stage below.
+  base_url: null            # e.g. http://localhost:11434/v1 for Ollama
+  api_key_env: OPENAI_API_KEY
+  workers: 8                # parallel requests (openai backend)
+
+  # Every LLM stage's model is set here; any stage can also use a different
+  # provider by overriding base_url at the top level (or running Ollama).
+  refinement:              # topic labels + summaries (make refine_global)
+    model: gpt-5.6-luna
+
+  discovery:              # theme taxonomy (make discover_themes)
+    batch_model: gpt-5.6-luna
+    merge_model: gpt-5.6-luna
+    desc_model: gpt-5.6-luna
+    num_categories: 20     # substantive themes to discover (+ "Other / General")
+
+  # Theme assignment in the paper used GPT-5.6 Luna through OpenAI's Batch
+  # API (half the live price, one batch per chunk, resumable).
+  classification:          # per-paper themes (make classify)
+    backend: openai_batch
+    model: gpt-5.6-luna
+    reasoning_effort: medium   # none | low | medium | high
+    max_tokens: 4096           # reasoning tokens count against this
+    chunk_size: 3000           # one batch per chunk
+    max_abstract_chars: 4000
+    # Reasoning models pick their own temperature; leave it unset.
+    # To use an open-weight model instead, set e.g.
+    #   backend: vllm
+    #   model: Qwen/Qwen3-8B
+    #   enable_thinking: true
+    #   max_model_len: 8192
+
+  # Keyword extraction in the paper used Qwen2.5-7B-Instruct served with
+  # vLLM. Use "qwen2.5:7b" when serving through Ollama.
+  keywords:                # per-abstract keywords (make keywords)
+    backend: vllm
+    model: Qwen/Qwen2.5-7B-Instruct
+    chunk_size: 1000
+    max_abstract_chars: 6000
+    max_tokens: 50
